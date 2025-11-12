@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran - Rukun Iman</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f7f9fc;
+      font-family: "Poppins", sans-serif;
+    }
+    header {
+      background: linear-gradient(135deg, #0d6efd, #3fa3ff);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    footer {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+      margin-top: 50px;
+    }
+    #quiz-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-top: 3rem;
+    }
+    .question {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Media Pembelajaran Interaktif</h1>
+    <h3>Materi: Rukun Iman</h3>
+    <p>Disusun oleh: <strong>SYAYIDAH ROHMATUL UMMAH</strong></p>
+    <button class="btn btn-light mt-2" data-bs-toggle="modal" data-bs-target="#aboutModal">Tentang Pembuat</button>
+  </header>
+
+  <main class="container my-5">
+    <div class="text-center mb-4">
+      <p class="lead">Rukun Iman adalah enam pokok kepercayaan yang harus diyakini oleh setiap muslim.</p>
+    </div>
+
+    <!-- Enam Rukun Iman -->
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">1. Iman kepada Allah</h5>
+            <p class="card-text">Meyakini bahwa Allah SWT adalah satu-satunya Tuhan yang menciptakan dan mengatur alam semesta.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">2. Iman kepada Malaikat</h5>
+            <p class="card-text">Meyakini bahwa Allah menciptakan malaikat dari cahaya, yang selalu taat kepada-Nya.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">3. Iman kepada Kitab</h5>
+            <p class="card-text">Meyakini bahwa Allah menurunkan kitab-kitab-Nya sebagai pedoman hidup manusia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">4. Iman kepada Rasul</h5>
+            <p class="card-text">Meyakini bahwa Allah mengutus para rasul untuk membimbing manusia ke jalan yang benar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">5. Iman kepada Hari Akhir</h5>
+            <p class="card-text">Meyakini bahwa kehidupan dunia akan berakhir dan manusia akan diadili di akhirat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">6. Iman kepada Qada dan Qadar</h5>
+            <p class="card-text">Meyakini bahwa segala sesuatu telah ditetapkan oleh Allah SWT, baik yang baik maupun yang buruk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kuis Interaktif -->
+    <section id="quiz-section">
+      <h3 class="text-center mb-4 text-success">🎯 Kuis Interaktif Rukun Iman</h3>
+
+      <div id="quiz-container">
+        <div id="question-container" class="question"></div>
+        <div id="answer-buttons" class="d-grid gap-2 mt-3"></div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button id="next-btn" class="btn btn-primary d-none">Pertanyaan Selanjutnya</button>
+        <button id="restart-btn" class="btn btn-success d-none">Ulangi Kuis</button>
+        <button id="print-btn" class="btn btn-outline-secondary d-none">Cetak Nilai</button>
+      </div>
+
+      <div id="result" class="text-center mt-4 fw-bold"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Media Pembelajaran PAI — Disusun oleh: <strong>SYAYIDAH ROHMATUL UMMAH</strong></p>
+    <p>© 2025 UNIVERSITAS VETERAN SEMARANG</p>
+  </footer>
+
+  <!-- Modal Tentang Pembuat -->
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Tentang Pembuat</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Nama:</strong> SYAYIDAH ROHMATUL UMMAH</p>
+          <p><strong>NIM:</strong> 7123110009</p>
+          <p><strong>Universitas:</strong> Universitas Veteran Semarang</p>
+          <p><strong>Mata Kuliah:</strong> Media Pembelajaran PAI</p>
+          <p>Media ini dibuat untuk mendukung pembelajaran interaktif berbasis digital pada materi Rukun Iman.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { question: "Apa arti Iman kepada Allah?", answers: [
+        { text: "Meyakini Allah sebagai satu-satunya Tuhan", correct: true },
+        { text: "Menyembah selain Allah", correct: false },
+        { text: "Mengikuti perintah manusia", correct: false },
+        { text: "Menolak takdir Allah", correct: false }
+      ]},
+      { question: "Berapa jumlah Rukun Iman?", answers: [
+        { text: "5", correct: false },
+        { text: "6", correct: true },
+        { text: "7", correct: false },
+        { text: "4", correct: false }
+      ]},
+      { question: "Malaikat diciptakan dari apa?", answers: [
+        { text: "Api", correct: false },
+        { text: "Cahaya", correct: true },
+        { text: "Tanah", correct: false },
+        { text: "Air", correct: false }
+      ]},
+      { question: "Fungsi kitab Allah adalah?", answers: [
+        { text: "Pedoman hidup manusia", correct: true },
+        { text: "Hiburan", correct: false },
+        { text: "Cerita sejarah", correct: false },
+        { text: "Ramalan masa depan", correct: false }
+      ]},
+      { question: "Apa yang dimaksud Iman kepada Qada dan Qadar?", answers: [
+        { text: "Meyakini bahwa semua sudah ditetapkan oleh Allah", correct: true },
+        { text: "Menolak takdir buruk", correct: false },
+        { text: "Menyalahkan nasib", correct: false },
+        { text: "Mengandalkan manusia", correct: false }
+      ]}
+    ];
+
+    const questionContainer = document.getElementById("question-container");
+    const answerButtons = document.getElementById("answer-buttons");
+    const nextButton = document.getElementById("next-btn");
+    const restartButton = document.getElementById("restart-btn");
+    const printButton = document.getElementById("print-btn");
+    const resultDiv = document.getElementById("result");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      resultDiv.textContent = "";
+      restartButton.classList.add("d-none");
+      printButton.classList.add("d-none");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+      const currentQuestion = questions[currentQuestionIndex];
+      questionContainer.textContent = currentQuestion.question;
+      currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.classList.add("btn", "btn-outline-primary", "mb-2");
+        button.textContent = answer.text;
+        button.addEventListener("click", () => selectAnswer(answer.correct));
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      answerButtons.innerHTML = "";
+      nextButton.classList.add("d-none");
+    }
+
+    function selectAnswer(correct) {
+      if (correct) score++;
+      Array.from(answerButtons.children).forEach(btn => btn.disabled = true);
+      nextButton.classList.remove("d-none");
+    }
+
+    nextButton.addEventListener("click", () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    restartButton.addEventListener("click", startQuiz);
+    printButton.addEventListener("click", () => window.print());
+
+    function showResult() {
+      resetState();
+      questionContainer.textContent = "";
+      resultDiv.innerHTML = `Skor kamu: <strong>${score} dari ${questions.length}</strong>`;
+      restartButton.classList.remove("d-none");
+      printButton.classList.remove("d-none");
+    }
+
+    startQuiz();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
